@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole { ADMIN CUSTOMER }
+enum UserStatus { ACTIVE BLOCKED PENDING }
+enum SubscriptionStatus { ACTIVE EXPIRED CANCELED PENDING }
+enum SignalStatus { READY USED EXPIRED BLOCKED }
+
+model User {
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  passwordHash  String
+  role          UserRole       @default(CUSTOMER)
+  status        UserStatus     @default(PENDING)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  subscriptions Subscription[]
+}
+
+model Plan {
+  id            String         @id @default(cuid())
+  name          String
+  price         Decimal        @db.Decimal(10,2)
+  billingCycle  String
+  featuresJson  Json
+  isActive      Boolean        @default(true)
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id         String             @id @default(cuid())
+  userId     String
+  planId     String
+  status     SubscriptionStatus @default(PENDING)
+  startedAt  DateTime?
+  expiresAt  DateTime?
+  user       User               @relation(fields: [userId], references: [id])
+  plan       Plan               @relation(fields: [planId], references: [id])
+}
+
+model Provider {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  status      String
+}
+
+model Strategy {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  version     String
+  configJson  Json
+  isActive    Boolean  @default(true)
+}

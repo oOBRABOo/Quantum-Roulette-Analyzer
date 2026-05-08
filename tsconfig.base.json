@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@qra/shared": ["packages/shared/src/index.ts"],
+      "@qra/shared/*": ["packages/shared/src/*"],
+      "@qra/engine": ["packages/engine/src/index.ts"],
+      "@qra/engine/*": ["packages/engine/src/*"],
+      "@qra/database": ["packages/database/src/index.ts"],
+      "@qra/database/*": ["packages/database/src/*"],
+      "@qra/ui": ["packages/ui/src/index.ts"],
+      "@qra/ui/*": ["packages/ui/src/*"],
+      "@qra/auth": ["packages/auth/src/index.ts"],
+      "@qra/auth/*": ["packages/auth/src/*"],
+      "@qra/licensing": ["packages/licensing/src/index.ts"],
+      "@qra/licensing/*": ["packages/licensing/src/*"],
+      "@qra/bridge": ["packages/bridge/src/index.ts"],
+      "@qra/bridge/*": ["packages/bridge/src/*"]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "quantum-roulette-analyzer",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.10.0",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:generate": "pnpm --filter @qra/database prisma generate",
+    "db:migrate": "pnpm --filter @qra/database prisma migrate dev",
+    "db:seed": "pnpm --filter @qra/database exec tsx prisma/seed.ts",
+    "bootstrap": "pnpm install && pnpm db:generate",
+    "dev:api": "pnpm --filter @qra/api dev",
+    "dev:web": "pnpm --filter @qra/web dev",
+    "dev:admin": "pnpm --filter @qra/admin dev",
+    "dev:legacy-bridge": "pnpm --filter @qra/legacy-bridge dev"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.12",
+    "typescript": "^5.7.3",
+    "@types/node": "^22.10.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.0.0"
+  }
+}

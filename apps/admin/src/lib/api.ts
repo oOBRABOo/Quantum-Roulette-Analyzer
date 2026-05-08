@@ -1,0 +1,1 @@
+const API_URL = "http://localhost:3333"; export async function api(path:string){ const r=await fetch(`${API_URL}${path}`); if(!r.ok) throw new Error("API"); return r.json(); }

@@ -1,0 +1,9 @@
+{
+  "name": "@qra/legacy-bridge",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "node bridge/server.js",
+    "start": "node bridge/server.js"
+  }
+}

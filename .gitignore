@@ -1,0 +1,14 @@
+node_modules/
+.pnpm-store/
+dist/
+build/
+.next/
+coverage/
+.env
+.env.local
+.env.*.local
+*.log
+.prisma/
+apps/web/dist/
+apps/admin/dist/
+apps/api/dist/
